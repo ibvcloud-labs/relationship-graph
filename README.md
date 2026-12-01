@@ -4,20 +4,18 @@ Add an interactive map to an Account page in Lightning. The built-in view shows 
 
 ## For Salesforce admins
 
-<a name="deploy-from-source"></a>
+### 1. Install Relationship Graph
 
-### 1. Install in a sandbox
+**Start in a sandbox.** Open the matching Salesforce install link, sign in to the org where you want Graph, choose **Install for Admins Only**, and click **Install**. You don't need Salesforce CLI or an installation key.
 
-1. On GitHub, choose **Code → Download ZIP**, then unzip it.
-2. Install the [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli). Open a terminal in the unzipped folder, where you can see `sfdx-project.json`.
-3. Sign in to your **sandbox**, then deploy the component. Run these commands one at a time and wait for the deployment to succeed:
+| Destination | Install version 1.0.0.1 |
+|---|---|
+| Sandbox | [Install in a sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tVk000000UTuDIAW) |
+| Production or Developer Edition | [Install in production or a Developer Edition org](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tVk000000UTuDIAW) |
 
-```bash
-sf org login web --instance-url https://test.salesforce.com --alias graph-sandbox
-sf project deploy start --target-org graph-sandbox --source-dir force-app --test-level RunLocalTests
-```
+Salesforce lists the unlocked package as **Relationship Map**. It contains the **Relationship Graph** component and permission set, but does not change your pages or load sample records. This version was built from [the public MIT source at `2e3164d`](https://github.com/ibvcloud-labs/relationship-graph/tree/2e3164d0461b6080c953dcb3287f06a3a493f3b2).
 
-If you use a Developer Edition org instead, omit `--instance-url https://test.salesforce.com` and use a distinct alias. This is a source deployment, not an AppExchange install. It adds the component and its permission set, without changing any existing pages or loading sample records.
+Use the package for a fresh install in an org without its own namespace. If you already deployed Graph from source or installed an earlier build, test the change in a sandbox before switching. Developers can still [deploy from source](#deploy-from-source).
 
 ### 2. Give users access
 
@@ -38,6 +36,19 @@ If the graph does not appear, check that the user is opening the **Lightning rec
 ## For developers
 
 The renderer accepts custom nodes and edges, works with your own Apex data source, and uses no third-party runtime libraries.
+
+### Deploy from source
+
+1. On GitHub, choose **Code → Download ZIP**, then unzip it.
+2. Install the [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli). Open a terminal in the unzipped folder, where you can see `sfdx-project.json`.
+3. Sign in to your **sandbox**, then deploy the component. Run these commands one at a time and wait for the deployment to succeed:
+
+```bash
+sf org login web --instance-url https://test.salesforce.com --alias graph-sandbox
+sf project deploy start --target-org graph-sandbox --source-dir force-app --test-level RunLocalTests
+```
+
+If you use a Developer Edition org instead, omit `--instance-url https://test.salesforce.com` and use a distinct alias. Use this route instead of the browser package if you want to deploy and maintain the source yourself. It adds the component and permission set without changing existing pages or adding sample records.
 
 **Try it without Salesforce:** from the repository root, run `python3 -m http.server 8790 --bind 127.0.0.1` and open <http://localhost:8790/preview/>. The preview uses synthetic data and does not connect to Salesforce.
 
@@ -105,7 +116,7 @@ dependencies or connecting to Salesforce.
 ### Optional demo
 
 To try the example app instead, deploy the core and demo together to a
-disposable org, then grant both permission sets:
+disposable org, then grant both permission sets. Sign in with the alias `graph-dev` or replace it below with your own alias:
 
 ```bash
 sf project deploy start --target-org graph-dev --source-dir force-app --source-dir demo --test-level RunLocalTests
