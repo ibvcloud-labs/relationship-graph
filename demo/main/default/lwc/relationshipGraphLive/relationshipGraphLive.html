@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="Relationship Graph — live Salesforce data" icon-name="standard:account">
+        <div class="slds-var-p-horizontal_small">
+            <lightning-record-picker
+                value={recordId}
+                label="Account"
+                placeholder="Search Accounts…"
+                object-api-name="Account"
+                onchange={handleChange}
+            ></lightning-record-picker>
+
+            <template lwc:if={loading}>
+                <div class="slds-var-p-vertical_large slds-align_absolute-center">
+                    <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:if={error}>
+                <div class="slds-text-color_error slds-var-p-vertical_small">{error}</div>
+            </template>
+
+            <template lwc:if={hasGraph}>
+                <p class="slds-text-body_small slds-text-color_weak slds-var-m-vertical_x-small">
+                    {summary}
+                </p>
+                <c-relationship-graph
+                    graph={graph}
+                    layout-name="auto"
+                    height="480"
+                    onnodeclick={handleNodeClick}
+                ></c-relationship-graph>
+            </template>
+        </div>
+    </lightning-card>
+</template>

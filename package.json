@@ -1,0 +1,10 @@
+{
+  "name": "relationship-graph",
+  "private": true,
+  "type": "module",
+  "description": "Tooling only. The package itself has no build step and no dependencies.",
+  "scripts": {
+    "render": "node tools/render-svg.mjs",
+    "test": "node --test test/*.test.js"
+  }
+}

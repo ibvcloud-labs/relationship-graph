@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Relationship Map — preview harness</title>
+<style>
+  /* ?clean=1 strips the development chrome for presentation captures */
+  body.clean h1, body.clean p.sub, body.clean #log, body.clean #sample { display:none; }
+  body.clean { background:#fff; padding:28px; }
+  body.clean .map { height:620px; border-color:#e8e8e8; }
+  body { margin:0; font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+         background:#f4f6f9; color:#181818; padding:20px; }
+  h1 { font-size:15px; margin:0 0 4px; }
+  p.sub { margin:0 0 14px; color:#706e6b; font-size:12px; }
+  .map { position:relative; border:1px solid #e5e5e5; border-radius:8px;
+         background:#fff; overflow:hidden; height:600px; }
+  svg.canvas { width:100%; height:100%; display:block; cursor:grab; touch-action:none; }
+  svg.canvas:active { cursor:grabbing; }
+  .toolbar { position:absolute; top:10px; right:10px; z-index:2; display:flex; gap:4px;
+             align-items:center; background:#fff; border:1px solid #e5e5e5; border-radius:6px;
+             padding:4px; box-shadow:0 2px 4px rgba(0,0,0,.08); }
+  .btn { min-width:28px; height:28px; border:0; background:transparent; border-radius:4px;
+         cursor:pointer; font-size:15px; color:#3e3e3c; }
+  .btn.wide { padding:0 10px; font-size:12px; }
+  .btn:hover { background:#f3f3f3; }
+  .zoom { font-size:11px; color:#706e6b; min-width:38px; text-align:center; }
+  .legend { position:absolute; top:10px; left:10px; z-index:2; display:flex; gap:6px; flex-wrap:wrap; }
+  .chip { display:inline-flex; align-items:center; gap:5px; background:#fff; border:1px solid #e5e5e5;
+          border-radius:12px; padding:2px 9px 2px 5px; font-size:11px; }
+  .swatch { width:10px; height:10px; border-radius:3px; border:1px solid; display:inline-block; }
+  .edge { fill:none; stroke:#c9c7c5; stroke-width:1.5; }
+  .arrowhead { fill:#c9c7c5; }
+  .edge-label { font-size:10px; fill:#706e6b; text-anchor:middle; paint-order:stroke;
+                stroke:#fff; stroke-width:3.5px; dominant-baseline:middle; }
+  .node { cursor:pointer; }
+  .node-label { font-size:13.5px; font-weight:600; letter-spacing:-.01em; dominant-baseline:middle; pointer-events:none; }
+  .node-type { font-size:9.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; opacity:.72; dominant-baseline:middle; pointer-events:none; }
+  .node-box, .node rect { filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.09)); }
+  .grid-dot { fill:#d8d8d8; }
+  .grid { pointer-events:none; }
+  #log { margin-top:10px; font-size:12px; color:#706e6b; min-height:18px; }
+</style>
+</head>
+<body>
+  <h1>Relationship Map — preview harness</h1>
+  <p class="sub">Same <code>graphLayout.js</code> the LWC uses. Drag nodes, drag background to pan, scroll to zoom, click a node.</p>
+  <div class="map">
+    <div class="toolbar">
+      <button class="btn" id="out">&minus;</button>
+      <span class="zoom" id="zoom">100%</span>
+      <button class="btn" id="in">&plus;</button>
+      <button class="btn wide" id="fit">Fit</button>
+      <button class="btn wide" id="layout">Layout</button>
+      <button class="btn wide" id="sample">Sample</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <svg class="canvas" id="svg">
+      <defs>
+        <pattern id="rg-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="1.1" class="grid-dot"/>
+        </pattern>
+      </defs>
+      <rect class="grid" width="100%" height="100%" fill="url(#rg-dots)"/>
+      <g id="view"><g id="edges"></g><g id="nodes"></g></g>
+    </svg>
+  </div>
+  <div id="log">Click a node to see the event payload.</div>
+  <script>
+    if (new URLSearchParams(location.search).has('clean')) document.body.classList.add('clean');
+  </script>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>

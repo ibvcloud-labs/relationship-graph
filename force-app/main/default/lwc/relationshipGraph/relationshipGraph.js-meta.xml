@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <!--
+        Not exposed to App Builder on purpose. This is the renderer: its only
+        input is the `graph` object property, which App Builder cannot supply,
+        so an admin who placed it would get a permanently empty box.
+
+        Place relationshipGraphPanel instead. This component remains available to
+        compose inside another LWC as <c-relationship-graph>.
+    -->
+    <isExposed>false</isExposed>
+</LightningComponentBundle>

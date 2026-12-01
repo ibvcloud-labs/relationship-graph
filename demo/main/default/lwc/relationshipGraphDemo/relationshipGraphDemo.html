@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Relationship Graph" icon-name="standard:hierarchy">
+        <lightning-button
+            slot="actions"
+            label="Next sample"
+            onclick={handleNextSample}
+        ></lightning-button>
+
+        <div class="slds-var-p-horizontal_small">
+            <c-relationship-graph
+                graph={graph}
+                layout-name="auto"
+                height="520"
+                onnodeclick={handleNodeClick}
+            ></c-relationship-graph>
+
+            <p class="slds-text-body_small slds-var-m-top_x-small slds-text-color_weak">
+                Selected: {selectedLabel}
+            </p>
+        </div>
+    </lightning-card>
+</template>

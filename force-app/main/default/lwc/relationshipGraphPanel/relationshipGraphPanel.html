@@ -1,0 +1,33 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="standard:hierarchy">
+        <div class="slds-var-p-horizontal_small">
+            <template lwc:if={loading}>
+                <div class="slds-var-p-vertical_large slds-align_absolute-center">
+                    <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:if={error}>
+                <div class="slds-box slds-theme_error slds-text-body_small">{error}</div>
+            </template>
+
+            <template lwc:if={isEmpty}>
+                <div class="slds-text-color_weak slds-var-p-vertical_medium slds-text-align_center">
+                    Nothing to draw for this record.
+                </div>
+            </template>
+
+            <template lwc:if={hasGraph}>
+                <p class="slds-text-body_small slds-text-color_weak slds-var-m-vertical_x-small">
+                    {summary}
+                </p>
+                <c-relationship-graph
+                    graph={graph}
+                    layout-name={layoutName}
+                    height={height}
+                    onnodeclick={handleNodeClick}
+                ></c-relationship-graph>
+            </template>
+        </div>
+    </lightning-card>
+</template>

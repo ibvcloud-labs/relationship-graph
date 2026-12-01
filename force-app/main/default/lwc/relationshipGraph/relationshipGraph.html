@@ -1,0 +1,80 @@
+<template>
+    <div class="map" style={containerStyle}>
+        <template lwc:if={errorMessage}>
+            <div class="error" role="alert">
+                <strong>Invalid graph JSON</strong>
+                <span>{errorMessage}</span>
+            </div>
+        </template>
+
+        <template lwc:if={hasGraph}>
+            <div class="toolbar">
+                <button class="btn" onclick={handleZoomOut} title="Zoom out">&minus;</button>
+                <span class="zoom">{zoomLabel}</span>
+                <button class="btn" onclick={handleZoomIn} title="Zoom in">&plus;</button>
+                <button class="btn wide" onclick={handleFit}>Fit</button>
+                <button class="btn wide" onclick={handleToggleLayout}>Layout</button>
+            </div>
+
+            <div class="legend">
+                <template for:each={legend} for:item="l">
+                    <span
+                        key={l.type}
+                        class="chip"
+                        data-type={l.type}
+                        onmouseenter={handleLegendEnter}
+                        onmouseleave={handleLegendLeave}
+                    >
+                        <i class="swatch" style={l.style}></i>{l.type}
+                    </span>
+                </template>
+            </div>
+        </template>
+
+        <svg
+            class="canvas"
+            onpointerdown={handlePointerDown}
+            onpointermove={handlePointerMove}
+            onpointerup={handlePointerUp}
+            onpointerleave={handlePointerUp}
+        >
+            <defs>
+                <pattern id="rg-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+                    <circle cx="1.5" cy="1.5" r="1.1" class="grid-dot"></circle>
+                </pattern>
+            </defs>
+            <rect class="grid" width="100%" height="100%" fill="url(#rg-dots)"></rect>
+
+            <g transform={viewTransform}>
+                <g class="edges">
+                    <template for:each={renderEdges} for:item="e">
+                        <g key={e.id}>
+                            <path class="edge" d={e.d} style={e.style}></path>
+                            <polygon class="arrowhead" points={e.arrow}></polygon>
+                            <template lwc:if={e.hasLabel}>
+                                <text class="edge-label" x={e.labelX} y={e.labelY}>{e.label}</text>
+                            </template>
+                        </g>
+                    </template>
+                </g>
+
+                <g class="nodes">
+                    <template for:each={renderNodes} for:item="n">
+                        <g
+                            key={n.id}
+                            class={n.nodeClass}
+                            data-id={n.id}
+                            transform={n.transform}
+                            onpointerdown={handleNodePointerDown}
+                        >
+                            <title>{n.title}</title>
+                            <rect class="node-box" width="168" height="56" rx="10" style={n.rectStyle}></rect>
+                            <text class="node-label" x="14" y="24" style={n.textStyle}>{n.label}</text>
+                            <text class="node-type" x="14" y="41" style={n.typeStyle}>{n.typeLabel}</text>
+                        </g>
+                    </template>
+                </g>
+            </g>
+        </svg>
+    </div>
+</template>
